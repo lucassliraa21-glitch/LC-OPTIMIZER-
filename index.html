@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="LC OPTIMIZER — painel LC de preferências, ferramentas informativas e dados do dispositivo.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>LC OPTIMIZER</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">LC<span>♛</span></div>
+    <div class="brand-name"><b>LC</b> OPTIMIZER</div>
+    <div class="online"><i></i> LC TEAM</div>
+  </header>
+
+  <main>
+    <section class="page active" id="precision">
+      <div class="precision-status panel">
+        <div class="status-line"><span class="status-label"><i id="precision-status-dot"></i><span id="precision-status-text">ATIVADO</span></span><span class="version-label">VERSÃO 1.0</span></div>
+        <button class="precision-toggle" id="precision-toggle" aria-pressed="true">DESATIVAR PRECISION</button>
+        <p>O botão ativa o painel visual e salva suas preferências neste dispositivo. Ele não altera diretamente a mira ou a sensibilidade dentro do Free Fire.</p>
+      </div>
+      <div class="precision-slider-card panel">
+        <div class="precision-slider-heading"><label for="precision-main-slider">Sensibilidade do painel</label><output id="precision-main-value">100</output></div>
+        <input id="precision-main-slider" type="range" min="0" max="100" value="100" aria-label="Sensibilidade do painel">
+        <p>Use o valor como referência para configurar o jogo manualmente.</p>
+      </div>
+      <div class="precision-profile-card panel">
+        <h2>Perfil de configuração</h2>
+        <div class="profile-row">
+          <button class="profile" data-profile="Equilibrado">Equilibrado</button>
+          <button class="profile" data-profile="Precisão">Precisão</button>
+          <button class="profile" data-profile="Puxada de capa">Puxada de capa</button>
+        </div>
+        <p class="selected-profile-line">Perfil selecionado: <strong id="selected-profile-name">Precisão</strong></p>
+        <button class="outline wide precision-reset" id="reset-precision">↻ &nbsp; RESTAURAR PADRÃO</button>
+      </div>
+    </section>
+
+    <section class="page" id="optimization">
+      <div class="hero"><div class="hero-icon">▦</div><div><h1>Otimização</h1><p>Ferramentas e orientações do dispositivo</p></div></div>
+      <div class="panel">
+        <h2>RECURSOS DO APLICATIVO</h2>
+        <p class="intro">Ative os itens que deseja acompanhar. Eles organizam suas preferências e mostram dicas; um PWA não consegue forçar mudanças no Android.</p>
+        <div id="optimization-list"></div>
+      </div>
+      <div class="notice">⚠️ &nbsp; Não prometemos aumento de FPS, limpeza real de RAM, alteração de taxa de atualização ou mudanças na rede. Essas ações dependem do Android e do aparelho.</div>
+    </section>
+
+    <section class="page" id="slow">
+      <div class="slow-brandbar"><div class="slow-brand-icon">LC</div><div class="slow-brand-title"><h1>BONECO LENTO <span>LC</span></h1><p>Painel oficial LC</p></div><div class="slow-online"><i></i> ONLINE</div></div>
+      <div class="slow-back">PAINEL LC OPTIMIZER</div>
+      <div class="panel slow-main-panel">
+        <div class="slow-heading"><div class="hero-icon">♟</div><div><h1>Boneco Lento LC</h1><p>Controle de preferências</p></div></div>
+        <div class="slow-explainer">
+          <h2>COMO FUNCIONA</h2>
+          <p>O Boneco Lento LC reúne preferências e ferramentas de treino em um só lugar. O painel salva seu estado neste aparelho, mas não modifica a movimentação dos personagens dentro do Free Fire.</p>
+          <div class="slow-feature"><div class="slow-feature-icon">⊙</div><div><b>Movimentação na tela</b><small>Atalho informativo para organizar suas preferências de movimentação.</small></div></div>
+          <div class="slow-feature"><div class="slow-feature-icon">⊕</div><div><b>Treino de mira</b><small>Use o modo de treinamento do jogo para praticar controle e precisão.</small></div></div>
+          <div class="slow-feature"><div class="slow-feature-icon">◉</div><div><b>Controle transparente</b><small>Estado do painel visível e salvo no aplicativo, sem interferir na partida.</small></div></div>
+        </div>
+        <div class="slow-activation">
+          <div class="slow-status-line"><span class="slow-status-pill"><i id="slow-status-dot"></i><b id="slow-status-text">DESATIVADO</b></span><label class="switch slow-switch"><input id="slow-active-toggle" type="checkbox"><span></span></label></div>
+          <p class="slow-help">Toque para alternar o painel LC</p>
+        </div>
+        <div class="slow-warning"><b>⚠ Sobre o efeito no jogo</b><p>Este aplicativo não possui permissão para alterar o Free Fire nem desacelerar adversários. A ativação controla apenas a preferência visual salva no LC OPTIMIZER.</p></div>
+      </div>
+    </section>
+
+    <section class="page" id="about">
+      <div class="hero"><div class="hero-icon">i</div><div><h1>Sobre</h1><p>Informações do seu dispositivo</p></div></div>
+      <div class="panel">
+        <h2>SEU DISPOSITIVO</h2>
+        <div class="device-list" id="device-info"></div>
+      </div>
+      <div class="panel about-panel">
+        <h2>SOBRE O LC OPTIMIZER</h2>
+        <p>Painel de preferências pessoais e informações do dispositivo, com identidade visual da LC Team.</p>
+        <p><b>Versão:</b> 1.0.0</p>
+        <p><b>Desenvolvido por:</b> LC Team</p>
+        <p class="muted">As informações exibidas dependem do que o navegador disponibiliza. O aplicativo não coleta nem envia esses dados para um servidor.</p>
+        <button class="outline wide" id="share-app">↗ &nbsp; COMPARTILHAR APP</button>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <button class="nav-item active" data-target="precision"><span>⊕</span>Precision</button>
+    <button class="nav-item" data-target="optimization"><span>⚙</span>Otimização</button>
+    <button class="nav-item" data-target="slow"><span>♟</span>Boneco Lento LC</button>
+    <button class="nav-item" data-target="about"><span>ⓘ</span>Sobre</button>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

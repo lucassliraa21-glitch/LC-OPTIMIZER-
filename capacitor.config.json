@@ -1,0 +1,7 @@
+{
+  "appId": "com.lcteam.optimizer",
+  "appName": "LC OPTIMIZER",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#050505"
+}
